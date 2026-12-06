@@ -1,0 +1,38 @@
+### Info
+GET http://localhost:8080/api/info
+
+### All customers
+GET http://localhost:8080/api/customers
+
+### One customer
+GET http://localhost:8080/api/customers/1
+
+### Filter by name
+GET http://localhost:8080/api/customers?name=bauer
+
+### Create
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{ "firstName": "John", "lastName": "Smith", "email": "john@example.com" }
+
+### Update
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{ "firstName": "Jack", "lastName": "Bauer", "email": "jack.new@example.com" }
+
+### Delete
+DELETE http://localhost:8080/api/customers/1
+
+### Error: not found (404)
+GET http://localhost:8080/api/customers/9999
+
+### Error: bad request (400)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{ "firstName": "", "lastName": "" }
+
+### Statistics (after partner's PR is merged)
+GET http://localhost:8080/api/customers/statistics
